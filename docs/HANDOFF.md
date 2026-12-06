@@ -14,6 +14,8 @@ Update this file at the end of every session (replace "Last session", keep it sh
   - English strings in `actors.properties` (talents and both buff icons).
 - **Build evidence:** `./gradlew desktop:release` BUILD SUCCESSFUL (desktop-only copy recipe from `AGENTS.md`); the release JAR launched under Xvfb for 25 s with no exceptions. Not playtested in a real run yet.
 
+- **Also (same day):** Added the extra Warrior starting ration (2 rations total) on `feature/warrior-extra-ration` as a build test: if a playtester's new Warrior starts with 2 rations, they are running this variant's build. `desktop:release` succeeds.
+
 ## In progress
 
 Nothing half-finished. Talent icons reuse the slots of the replaced talents (1 and 2), so Brace looks like Veteran's Intuition and Charge like Provoked Anger in the talent pane until new art exists.

@@ -11,3 +11,4 @@ One line per decision, newest at the bottom. Format: `YYYY-MM-DD — decision (o
 - 2026-12-06 — Revisit a new class after playtests show what playstyles the existing classes can support.
 - 2026-12-06 — First class is Warrior; tier 1 swaps Veteran's Intuition and Provoked Anger for Brace (wait, then block) and Charge (step toward an enemy, then hit harder), and the prototype ships both so the two builds can be compared (Warrior is the only class unlocked for newcomers).
 - 2026-12-06 — Keep Veteran's Intuition and Provoked Anger in the Talent enum but drop them from the Warrior tier-1 list, so old saves and existing references keep working; Charge checks game time so only an immediate attack after the step counts.
+- 2026-12-06 — Warrior starts with one extra ration (2 total) as a visible build check for playtests; respects the no-food challenge. Remove or revisit once playtests no longer need it.
