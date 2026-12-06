@@ -48,6 +48,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Foresight;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.GreaterHaste;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.HeroDisguise;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.HoldFast;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Brace;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Hunger;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Invisibility;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Invulnerability;
@@ -664,6 +665,9 @@ public class Hero extends Char {
 
 		if (buff(HoldFast.class) != null){
 			dr += buff(HoldFast.class).armorBonus();
+		}
+		if (buff(Brace.class) != null){
+			dr += buff(Brace.class).blockBonus();
 		}
 		
 		return dr;
@@ -1523,6 +1527,12 @@ public class Hero extends Char {
 		if (hasTalent(Talent.PATIENT_STRIKE)){
 			Buff.affect(Dungeon.hero, Talent.PatientStrikeTracker.class).pos = Dungeon.hero.pos;
 		}
+		if (hasTalent(Talent.BRACE)){
+			Buff.affect(this, Brace.class).pos = pos;
+		}
+		if (buff(Talent.ChargeTracker.class) != null){
+			buff(Talent.ChargeTracker.class).detach();
+		}
 		if (!fullRest) {
 			if (sprite != null) {
 				sprite.showStatus(CharSprite.DEFAULT, Messages.get(this, "wait"));
@@ -1816,6 +1826,23 @@ public class Hero extends Char {
 	
 	private boolean walkingToVisibleTrapInFog = false;
 	
+	//Charge talent: a step that brings the hero closer to a visible enemy readies a stronger melee hit
+	private void updateCharge( int oldPos ){
+		boolean towardEnemy = false;
+		for (Mob mob : Dungeon.level.mobs.toArray(new Mob[0])){
+			if (mob.alignment == Alignment.ENEMY && mob.isAlive() && fieldOfView[mob.pos]
+					&& Dungeon.level.distance(pos, mob.pos) < Dungeon.level.distance(oldPos, mob.pos)){
+				towardEnemy = true;
+				break;
+			}
+		}
+		if (towardEnemy){
+			Buff.affect(this, Talent.ChargeTracker.class).readyAt = Actor.now() + cooldown();
+		} else if (buff(Talent.ChargeTracker.class) != null){
+			buff(Talent.ChargeTracker.class).detach();
+		}
+	}
+
 	private boolean getCloser( final int target ) {
 
 		if (target == pos)
@@ -1916,6 +1943,10 @@ public class Hero extends Char {
 			sprite.move(oldPos, pos);
 
 			spend( delay / speed() );
+
+			if (hasTalent(Talent.CHARGE)){
+				updateCharge(oldPos);
+			}
 			
 			search(false);
 

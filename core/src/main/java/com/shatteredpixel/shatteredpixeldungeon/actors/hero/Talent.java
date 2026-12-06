@@ -97,6 +97,8 @@ public enum Talent {
 
 	//Warrior T1
 	HEARTY_MEAL(0), VETERANS_INTUITION(1), PROVOKED_ANGER(2), IRON_WILL(3),
+	//Variant Warrior T1 (replace Veteran's Intuition and Provoked Anger in the tier list; icons reused for now)
+	BRACE(1), CHARGE(2),
 	//Warrior T2
 	IRON_STOMACH(4), LIQUID_WILLPOWER(5), RUNIC_TRANSFERENCE(6), LETHAL_MOMENTUM(7), IMPROVISED_PROJECTILES(8),
 	//Warrior T3
@@ -264,6 +266,36 @@ public enum Talent {
 		public float iconFadePercent() { return Math.max(0, visualcooldown() / 20); }
 	};
 	public static class SpiritBladesTracker extends FlavourBuff{};
+	//Variant talent: set when the hero steps toward a visible enemy, consumed by the next melee attack
+	public static class ChargeTracker extends Buff {
+		//the time at which the hero's next turn starts, right after the step
+		public float readyAt;
+		{ type = Buff.buffType.POSITIVE; }
+		public int icon() { return BuffIndicator.WEAPON; }
+		public void tintIcon(Image icon) { icon.hardlight(1f, 0.5f, 0.1f); }
+		//only valid if the hero has done nothing else since the step
+		public boolean isFresh() { return Math.abs(Actor.now() - readyAt) < 0.001f; }
+		@Override
+		public boolean act() {
+			if (Actor.now() > readyAt + 0.001f) {
+				detach();
+			} else {
+				spend(TICK);
+			}
+			return true;
+		}
+		private static final String READY_AT = "ready_at";
+		@Override
+		public void storeInBundle(Bundle bundle) {
+			super.storeInBundle(bundle);
+			bundle.put(READY_AT, readyAt);
+		}
+		@Override
+		public void restoreFromBundle(Bundle bundle) {
+			super.restoreFromBundle(bundle);
+			readyAt = bundle.getFloat(READY_AT);
+		}
+	}
 	public static class PatientStrikeTracker extends Buff {
 		public int pos;
 		{ type = Buff.buffType.POSITIVE; }
@@ -912,6 +944,17 @@ public enum Talent {
 			}
 		}
 
+		if (hero.hasTalent(CHARGE)){
+			ChargeTracker charge = hero.buff(ChargeTracker.class);
+			if (charge != null && !(hero.belongings.attackingWeapon() instanceof MissileWeapon)){
+				if (charge.isFresh()){
+					int points = hero.pointsInTalent(Talent.CHARGE);
+					dmg += Random.IntRange(points, points + 1);
+				}
+				charge.detach();
+			}
+		}
+
 		if (hero.hasTalent(DEADLY_FOLLOWUP) && enemy.alignment == Char.Alignment.ENEMY) {
 			if (hero.belongings.attackingWeapon() instanceof MissileWeapon) {
 				if (!(hero.belongings.attackingWeapon() instanceof SpiritBow.SpiritArrow)) {
@@ -978,7 +1021,7 @@ public enum Talent {
 		//tier 1
 		switch (cls){
 			case WARRIOR: default:
-				Collections.addAll(tierTalents, HEARTY_MEAL, VETERANS_INTUITION, PROVOKED_ANGER, IRON_WILL);
+				Collections.addAll(tierTalents, HEARTY_MEAL, BRACE, CHARGE, IRON_WILL);
 				break;
 			case MAGE:
 				Collections.addAll(tierTalents, EMPOWERING_MEAL, SCHOLARS_INTUITION, LINGERING_MAGIC, BACKUP_BARRIER);
