@@ -185,6 +185,11 @@ public enum HeroClass {
 
 		new PotionOfHealing().identify();
 		new ScrollOfRage().identify();
+
+		//Variant build test: the Warrior starts with one extra ration (2 total), so a playtester
+		//can confirm they are running this build. See docs/DECISIONS.md.
+		Item ration = new Food();
+		if (!Challenges.isItemBlocked(ration)) ration.collect();
 	}
 
 	private static void initMage( Hero hero ) {
