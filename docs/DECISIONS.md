@@ -3,3 +3,9 @@
 One line per decision, newest at the bottom. Format: `YYYY-MM-DD — decision (optional short reason)`.
 
 - 2026-12-06 — Base the game on Shattered Pixel Dungeon.
+- 2026-12-06 — Design for newcomers and preserve grid movement, enemy movement, potions, and enchantments.
+- 2026-12-06 — Start with early talents for one existing class so leveling can produce distinct playstyles within a class.
+- 2026-12-06 — Gate the first public release on newcomer playtests of at least two builds with understandable choices and observable effects in combat.
+- 2026-12-06 — Reward completed losses across runs, once per loss. Leave the reward and its release timing open.
+- 2026-12-06 — Keep the extra Warrior ration exclusively as a build test.
+- 2026-12-06 — Revisit a new class after playtests show what playstyles the existing classes can support.
