@@ -9,3 +9,4 @@ One line per decision, newest at the bottom. Format: `YYYY-MM-DD — decision (o
 - 2026-12-06 — Reward completed losses across runs, once per loss. Leave the reward and its release timing open.
 - 2026-12-06 — Keep the extra Warrior ration exclusively as a build test.
 - 2026-12-06 — Revisit a new class after playtests show what playstyles the existing classes can support.
+- 2026-12-06 — First class is Warrior; tier 1 swaps Veteran's Intuition and Provoked Anger for Brace (wait, then block) and Charge (step toward an enemy, then hit harder), and the prototype ships both so the two builds can be compared (Warrior is the only class unlocked for newcomers).
