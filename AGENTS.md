@@ -5,6 +5,19 @@ This is a personal variant of **Shattered Pixel Dungeon** (GPLv3, Java 11 source
 Models work in turns and share context **only through files in this repo**. Read this file,
 then `docs/HANDOFF.md`, `docs/DECISIONS.md` and `docs/DESIGN.md` before starting work.
 
+Models used on this project: Claude Opus (architecture and hard bugs), Claude Sonnet (routine implementation), GPT. Write handoffs so any of them can continue.
+
+## Session routines
+
+START: At the beginning of every session, before doing anything else, read docs/DESIGN.md, docs/HANDOFF.md and the last 10 entries of docs/DECISIONS.md. Summarize where things stand in 5 lines, then propose the next task and wait for my go-ahead.
+
+END: Run this when I say anything that means we're done, such as "let's close for today", "wrap up", "that's it for now" or "see you tomorrow". If you're not sure that's what I mean, ask "Run END?" before doing it.
+END steps:
+1. Stop at a point where the game builds. If the work is half-finished, say so in HANDOFF.md.
+2. Update docs/HANDOFF.md: date, your model name, what you did, what's in progress, next steps, open questions.
+3. Add any decisions to docs/DECISIONS.md.
+4. Commit and push your branch. Tell me the branch name and whether it's ready to merge.
+
 ## Build and run
 
 Requirements: a JDK (Java 21 recommended; 17+ works). No Android SDK is needed for desktop.
