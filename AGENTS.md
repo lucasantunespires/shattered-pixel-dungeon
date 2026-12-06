@@ -30,6 +30,7 @@ Gradle is provided by the wrapper (`./gradlew`, Gradle 9.9.1); use it, not a sys
 | Build release JAR → `desktop/build/libs/desktop-<version>.jar` | `./gradlew desktop:release` |
 | Run the release JAR | `java -jar desktop/build/libs/desktop-*.jar` |
 | Native executable for current OS → `desktop/build/jpackage` | `./gradlew desktop:jpackageImage` |
+| Windows .exe without a Windows PC | GitHub Actions workflow `Windows build` (`.github/workflows/windows-build.yml`): runs on each push to master; download the `windows-game` artifact from the run |
 | Android debug APK (needs Android SDK) | `./gradlew android:assembleDebug` |
 
 "The game builds" (see working rules) means `./gradlew desktop:release` succeeds.
