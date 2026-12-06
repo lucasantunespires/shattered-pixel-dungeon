@@ -13,6 +13,8 @@ Update this file at the end of every session (replace "Last session", keep it sh
     blocked, so the build ran from a throwaway copy without the Android/iOS modules
     (steps in AGENTS.md → "Headless / sandboxed environments").
   - Added `AGENTS.md`, `CLAUDE.md`, `docs/DESIGN.md` (skeleton), `docs/HANDOFF.md`, `docs/DECISIONS.md`.
+  - Follow-up: added Session routines (START/END) and the model-notes line to `AGENTS.md`,
+    and a `/end` command in `.claude/commands/end.md`.
   - No gameplay code changed. Base is upstream v4.0.3 (`appVersionCode` 932).
 
 ## In progress
