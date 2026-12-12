@@ -6,6 +6,7 @@ Models work in turns and share context **only through files in this repo**. Read
 then `docs/HANDOFF.md`, `docs/DECISIONS.md` and `docs/DESIGN.md` before starting work.
 
 Models used on this project: Claude Opus (architecture and hard bugs), Claude Sonnet (routine implementation), GPT. Write handoffs so any of them can continue.
+To bring GPT (or another model without repo instructions) up to speed, paste the prompt in `docs/GPT_PROMPT.md` at the start of its session.
 
 ## Session routines
 
